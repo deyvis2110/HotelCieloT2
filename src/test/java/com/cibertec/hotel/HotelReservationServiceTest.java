@@ -27,4 +27,20 @@ class HotelReservationServiceTest {
         String result = hotelReservationService.register(request);
         assertEquals("Ingrese una habitación valida", result);
     }
+
+    @Test
+    void shouldShowErrorWhenClientNameHasLessThanFourLetters() {
+        ReservationRequest request =
+                new ReservationRequest("101", "Ana", LocalDate.now().plusDays(1));
+
+        HotelReservationService hotelReservationService =
+                new HotelReservationService(null);
+
+        String result = hotelReservationService.register(request);
+
+        assertEquals(
+                "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
+                result
+        );
+    }
 }
