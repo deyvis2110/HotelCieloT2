@@ -3,6 +3,8 @@ package com.cibertec.hotel;
 import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 class HotelReservationServiceTest {
 
@@ -55,5 +57,22 @@ class HotelReservationServiceTest {
         String result = hotelReservationService.register(request);
 
         assertEquals("Debe ingresar una fecha valida", result);
+    }
+
+    @Test
+    void shouldRegisterSuccessfullyWhenAllDataIsValid() {
+        ReservationRepository reservationRepository =
+                mock(ReservationRepository.class);
+
+        HotelReservationService hotelReservationService =
+                new HotelReservationService(reservationRepository);
+
+        ReservationRequest request =
+                new ReservationRequest("101", "Carlos", LocalDate.now().plusDays(1));
+
+        String result = hotelReservationService.register(request);
+
+        assertEquals("El registro ha sido exitoso", result);
+        verify(reservationRepository).save(request);
     }
 }

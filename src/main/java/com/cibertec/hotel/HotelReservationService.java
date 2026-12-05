@@ -3,7 +3,11 @@ package com.cibertec.hotel;
 import java.time.LocalDate;
 
 public class HotelReservationService {
-    public HotelReservationService(Object ignored) {
+
+    private final ReservationRepository reservationRepository;
+
+    public HotelReservationService(ReservationRepository reservationRepository) {
+        this.reservationRepository = reservationRepository;
     }
     public String register(ReservationRequest request) {
         if (request.roomNumber() == null || request.roomNumber().isBlank()
