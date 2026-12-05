@@ -15,4 +15,16 @@ class HotelReservationServiceTest {
         String result = hotelReservationService.register(request);
         assertEquals("Debe ingresar los datos requeridos", result);
     }
+
+    @Test
+    void shouldShowErrorWhenRoomNumberIsInvalid() {
+        ReservationRequest request =
+                new ReservationRequest("499", "Carlos", LocalDate.now().plusDays(1));
+
+        HotelReservationService hotelReservationService =
+                new HotelReservationService(null);
+
+        String result = hotelReservationService.register(request);
+        assertEquals("Ingrese una habitación valida", result);
+    }
 }
