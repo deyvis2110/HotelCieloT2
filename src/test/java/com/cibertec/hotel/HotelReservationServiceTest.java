@@ -43,4 +43,17 @@ class HotelReservationServiceTest {
                 result
         );
     }
+
+
+    @Test
+    void shouldShowErrorWhenReservationDateIsTodayOrEarlier() {
+        ReservationRequest request =
+                new ReservationRequest("101", "Carlos", LocalDate.now());
+
+        HotelReservationService hotelReservationService =
+                new HotelReservationService(null);
+        String result = hotelReservationService.register(request);
+
+        assertEquals("Debe ingresar una fecha valida", result);
+    }
 }
