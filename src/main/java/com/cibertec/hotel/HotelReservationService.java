@@ -27,7 +27,8 @@ public class HotelReservationService {
             return "Debe ingresar una fecha valida";
         }
 
-        return "";
+        reservationRepository.save(request);
+        return  "El registro ha sido exitoso";
     }
 
     private boolean hasAtLeastFourLetters(String clientName) {
