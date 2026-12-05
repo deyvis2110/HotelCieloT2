@@ -1,5 +1,7 @@
 package com.cibertec.hotel;
 
+import java.time.LocalDate;
+
 public class HotelReservationService {
     public HotelReservationService(Object ignored) {
     }
@@ -15,6 +17,10 @@ public class HotelReservationService {
 
         if (!hasAtLeastFourLetters(request.clientName())) {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+
+        if (!request.reservationDate().isAfter(LocalDate.now())) {
+            return "Debe ingresar una fecha valida";
         }
 
         return "";
