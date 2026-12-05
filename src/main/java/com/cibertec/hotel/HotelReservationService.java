@@ -9,7 +9,9 @@ public class HotelReservationService {
                 || request.reservationDate() == null) {
             return "Debe ingresar los datos requeridos";
         }
+        if (!request.roomNumber().matches("[123]\\d{2}")) {
+            return "Ingrese una habitación valida";
+        }
         return "";
-
     }
 }
