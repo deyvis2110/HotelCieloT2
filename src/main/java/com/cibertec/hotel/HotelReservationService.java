@@ -12,6 +12,19 @@ public class HotelReservationService {
         if (!request.roomNumber().matches("[123]\\d{2}")) {
             return "Ingrese una habitación valida";
         }
+
+        if (!hasAtLeastFourLetters(request.clientName())) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+
         return "";
+    }
+
+    private boolean hasAtLeastFourLetters(String clientName) {
+        long letterCount = clientName.chars()
+                .filter(Character::isLetter)
+                .count();
+
+        return letterCount >= 4;
     }
 }
